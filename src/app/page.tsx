@@ -10,64 +10,48 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-/* 모드 카드 아이콘은 전부 앱 puzzles.json의 실제 5×5 도안 */
-const modes = [
+/* 기능 소개 — 그림은 앱 마스코트(새싹 네모) 일러스트. 순서는 앱에서 만나는 순서 */
+const features = [
   {
-    title: "레벨 여행",
+    id: "puzzles",
+    title: "도안 479개, 레벨 여행",
     description:
-      "쉬움부터 전문가까지 230개 퍼즐을 순서대로. 막히면 힌트가, 실수하면 되돌리기가 기다려요.",
-    art: {
-      label: "깃발 도안 (level-003)",
-      palette: ["#8a8471", "#e64545"],
-      pixels: [
-        [1, 2, 2, 2, 0],
-        [1, 2, 2, 2, 0],
-        [1, 2, 2, 2, 0],
-        [1, 0, 0, 0, 0],
-        [1, 0, 0, 0, 0],
-      ],
-    },
+      "5×5 한 입 퍼즐부터 15×15 대작까지. 컬러 판·안개 판 같은 변형도 섞여 있고, 막히면 돋보기가 살펴볼 줄을 짚어 줘요.",
+    image: "/images/section-puzzles.webp",
+    alt: "도안 카드들 사이에서 웃고 있는 새싹 네모",
   },
   {
-    title: "타임어택",
+    id: "daily",
+    title: "매일 하나, 오늘의 퍼즐",
     description:
-      "완성했던 도안을 이번엔 더 빠르게. 최고 기록을 갱신하고 리더보드에서 순위를 겨뤄요.",
-    art: {
-      label: "시계 도안 (level-164)",
-      palette: ["#f5edd6", "#2d2d2d"],
-      pixels: [
-        [0, 1, 1, 1, 0],
-        [1, 1, 2, 1, 1],
-        [1, 1, 2, 2, 1],
-        [1, 1, 1, 1, 1],
-        [0, 1, 1, 1, 0],
-      ],
-    },
+      "하루에 하나씩 새 퍼즐이 열려요. 푼 날은 달력에 도장이 찍히고, 한 달을 빠짐없이 채우면 축하가 기다려요.",
+    image: "/images/section-daily.webp",
+    alt: "선물 상자와 달력을 든 새싹 네모",
   },
   {
-    title: "도안 수집",
+    id: "timeattack",
+    title: "타임어택과 메달",
     description:
-      "클리어한 퍼즐은 컬러 픽셀 아트가 되어 갤러리에 채워져요. 다음 그림이 궁금해지는 수집의 재미.",
-    art: {
-      label: "액자 도안 (level-012)",
-      palette: ["#c77b4a", "#f7c948"],
-      pixels: [
-        [1, 1, 1, 1, 1],
-        [1, 0, 0, 0, 1],
-        [1, 0, 2, 0, 1],
-        [1, 0, 0, 0, 1],
-        [1, 1, 1, 1, 1],
-      ],
-    },
+      "완성했던 도안을 이번엔 더 빠르게. 기록에 따라 메달을 모으고, 랭킹에서 다른 플레이어와 겨뤄요.",
+    image: "/images/section-timeattack.webp",
+    alt: "초시계와 금메달 사이를 달리는 새싹 네모",
+  },
+  {
+    id: "mural",
+    title: "조각을 모아 큰 그림, 무랄",
+    description:
+      "퍼즐을 풀 때마다 이달의 큰 그림 조각이 하나씩 열려요. 다 모으면 숨어 있던 그림이 드러나요.",
+    image: "/images/section-mural.webp",
+    alt: "돛단배 그림의 마지막 조각을 끼우는 새싹 네모",
   },
 ];
 
 /* 앱 난이도 체계 그대로 (AppColor.Difficulty + puzzles.json 실측) */
 const difficulties = [
-  { name: "쉬움", size: "5×5", count: 70, dot: "bg-diff-easy", chip: "bg-diff-easy-bg" },
-  { name: "보통", size: "10×10", count: 80, dot: "bg-diff-normal", chip: "bg-diff-normal-bg" },
-  { name: "어려움", size: "15×15", count: 45, dot: "bg-diff-hard", chip: "bg-diff-hard-bg" },
-  { name: "전문가", size: "15×15", count: 35, dot: "bg-diff-expert", chip: "bg-diff-expert-bg" },
+  { name: "쉬움", size: "5×5", count: 21, dot: "bg-diff-easy", chip: "bg-diff-easy-bg" },
+  { name: "보통", size: "10×10", count: 193, dot: "bg-diff-normal", chip: "bg-diff-normal-bg" },
+  { name: "어려움", size: "15×15", count: 198, dot: "bg-diff-hard", chip: "bg-diff-hard-bg" },
+  { name: "전문가", size: "15×15", count: 67, dot: "bg-diff-expert", chip: "bg-diff-expert-bg" },
 ];
 
 /* 놀이법 3단계 — 각 단계의 미니 데모는 페이지 하단 HowCell/미니 보드로 그린다 */
@@ -82,7 +66,7 @@ const faqs = [
   },
   {
     q: "진행 상황은 어디에 저장되나요?",
-    a: "모든 기록은 이용자의 기기 안에만 저장돼요. 개발자 서버로 전송되지 않으며, 앱을 삭제하면 기록도 함께 삭제돼요.",
+    a: "기록은 기기에 저장되고, 회원가입 없이 자동으로 만들어지는 익명 계정에 백업돼요. 랭킹에는 닉네임과 점수만 보여요. 자세한 내용은 개인정보 처리방침에 있어요.",
   },
   {
     q: "무료인가요?",
@@ -90,7 +74,11 @@ const faqs = [
   },
   {
     q: "타임어택 기록은 어떻게 겨루나요?",
-    a: "이미 완성한 도안을 다시 더 빠르게 푸는 모드예요. 도안별 최고 기록이 리더보드에 올라 다른 플레이어와 순위를 겨뤄요.",
+    a: "이미 완성한 도안을 다시 더 빠르게 푸는 모드예요. 기록에 따라 메달을 받고, 랭킹에서 다른 플레이어와 순위를 겨뤄요.",
+  },
+  {
+    q: "캐릭터는 어떻게 바꾸나요?",
+    a: "퍼즐을 풀며 모은 잎으로 상점에서 친구들을 데려올 수 있어요. 캐릭터마다 퍼즐을 돕는 능력이 다르고, 입은 캐릭터에 맞춰 배경과 음악, 앱 아이콘까지 바뀌어요.",
   },
 ];
 
@@ -125,6 +113,48 @@ const confetti: Array<{
   { color: "#f7c948", top: "20%", right: "12%", delay: "1.2s" },
   { color: "#fffdf4", top: "58%", right: "7%", delay: "2.1s" },
 ];
+
+/* 무음 반복 영상 — 모션 줄이기를 켠 사람에게는 첫 프레임 정지 그림만 보여 준다 */
+function LoopVideo({
+  name,
+  width,
+  height,
+  label,
+  className,
+}: {
+  name: string;
+  width: number;
+  height: number;
+  label?: string;
+  className?: string;
+}) {
+  const poster = `/images/${name}-poster.webp`;
+  return (
+    <>
+      <video
+        className={cn("hidden motion-safe:block", className)}
+        src={`/images/${name}.mp4`}
+        poster={poster}
+        width={width}
+        height={height}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-label={label}
+        aria-hidden={label ? undefined : true}
+      />
+      <Image
+        className={cn("hidden motion-reduce:block", className)}
+        src={poster}
+        alt={label ?? ""}
+        width={width}
+        height={height}
+      />
+    </>
+  );
+}
 
 /* 놀이법 데모용 한 줄 보드: 0=빈 칸, 1=채운 칸, 2=논리로 확정된 칸(그린) */
 function DemoRow({ hint, cells }: { hint: string; cells: number[] }) {
@@ -177,7 +207,7 @@ export default function Home() {
               className="mx-auto mt-6 max-w-md text-body lg:mx-0"
             >
               가로세로 숫자 힌트만으로 픽셀 그림을 완성하는 네모로직 퍼즐,{" "}
-              {site.appName}. 도안 230개를 마스코트의 응원 속에서 차근차근
+              {site.appName}. 도안 479개를 새싹 네모의 응원 속에서 차근차근
               풀어가요.
             </Text>
             <div className="mt-9 flex flex-col items-center gap-4 lg:items-start">
@@ -190,7 +220,7 @@ export default function Home() {
                 <span aria-hidden>★</span> App Store 출시 준비 중
               </span>
               <Text variant="caption-sm" className="text-mute">
-                도안 230개 · 난이도 4단계 · 타임어택 리더보드
+                도안 479개 · 오늘의 퍼즐 · 타임어택 랭킹
               </Text>
             </div>
           </div>
@@ -257,35 +287,59 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── 모드 3종 ──────────────────────────────────────────────────── */}
+      {/* ── 기능 소개: 그림과 글을 번갈아 ─────────────────────────────── */}
       <section id="modes" className="px-6 pb-24">
         <div className="mx-auto w-full max-w-5xl">
           <Text as="h2" variant="display-lg" className="text-center text-ink">
-            푸는 재미, 세 가지
+            푸는 재미, 이만큼
           </Text>
-          <div className="mt-10 grid gap-5 sm:grid-cols-3">
-            {modes.map((mode) => (
+          <div className="mt-12 flex flex-col gap-16 sm:gap-20">
+            {features.map((f, i) => (
               <article
-                key={mode.title}
-                className="rounded-xl border border-hairline bg-paper p-6 shadow-[0_6px_20px_rgb(45_45_45/0.05)]"
+                key={f.id}
+                className="grid items-center gap-6 sm:grid-cols-2 sm:gap-12"
               >
-                <div className="flex size-14 items-center justify-center rounded-lg bg-surface-soft">
-                  <PixelArt
-                    pixels={mode.art.pixels}
-                    palette={mode.art.palette}
-                    cell={7}
-                    label={mode.art.label}
-                  />
+                <Image
+                  src={f.image}
+                  alt={f.alt}
+                  width={1168}
+                  height={872}
+                  className={cn(
+                    "w-full rounded-xl border border-hairline",
+                    i % 2 === 1 && "sm:order-2",
+                  )}
+                />
+                <div className="text-center sm:text-left">
+                  <Text as="h3" variant="heading-lg" className="text-ink">
+                    {f.title}
+                  </Text>
+                  <Text variant="body-md" className="mt-3 text-body">
+                    {f.description}
+                  </Text>
                 </div>
-                <Text as="h3" variant="heading-md" className="mt-5 text-ink">
-                  {mode.title}
-                </Text>
-                <Text variant="body-sm" className="mt-2 text-body">
-                  {mode.description}
-                </Text>
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ── 캐릭터: 줄지어 선 친구들 (루프 영상, 모션 줄이기면 정지 그림) ── */}
+      <section id="characters" className="px-6 pb-24">
+        <div className="mx-auto w-full max-w-5xl text-center">
+          <Text as="h2" variant="display-lg" className="text-ink">
+            함께 푸는 친구들
+          </Text>
+          <Text variant="body-sm" className="mx-auto mt-3 max-w-md text-body">
+            모은 잎으로 친구를 데려와요. 캐릭터마다 퍼즐을 돕는 능력이 다르고,
+            입은 캐릭터에 맞춰 배경·음악·앱 아이콘이 바뀌어요.
+          </Text>
+          <LoopVideo
+            name="loop-lineup"
+            width={1280}
+            height={720}
+            label="새싹 네모와 마법사·해적·천사·데빌·닌자·로봇 친구들"
+            className="mt-8 aspect-[16/7] w-full rounded-xl border border-hairline object-cover object-[50%_62%]"
+          />
         </div>
       </section>
 
@@ -353,12 +407,11 @@ export default function Home() {
               }}
             />
           ))}
-          <Image
-            src="/images/mascot-celebrate.png"
-            alt=""
-            width={150}
-            height={150}
-            className="mascot-bob pointer-events-none absolute -bottom-5 right-2 w-28 select-none sm:right-8 sm:w-36"
+          <LoopVideo
+            name="loop-celebrate"
+            width={720}
+            height={720}
+            className="pointer-events-none mx-auto mb-6 w-40 select-none rounded-full sm:w-48"
           />
           <Text as="h2" variant="display-lg" className="relative text-on-dark">
             오늘의 한 조각,

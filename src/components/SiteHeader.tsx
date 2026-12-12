@@ -27,6 +27,7 @@ export function SiteHeader() {
           {[
             { label: "놀이법", href: "/#how" },
             { label: "모드", href: "/#modes" },
+            { label: "캐릭터", href: "/#characters" },
             { label: "FAQ", href: "/#faq" },
             { label: "지원", href: "/support" },
           ].map((link) => (

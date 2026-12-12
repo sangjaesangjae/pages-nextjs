@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: "ko_KR",
     type: "website",
-    images: [{ url: "/images/og.png", width: 512, height: 512 }],
+    images: [{ url: "/images/og.png", width: 1200, height: 630 }],
   },
 };
 
