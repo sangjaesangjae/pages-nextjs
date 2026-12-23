@@ -47,7 +47,7 @@ export default function PrivacyPage() {
       <Section title="2. 휴대폰 안에 저장되는 것">
         <Bullets
           items={[
-            "게임 기록: 모은 PP, 찍은 특성, 열린 공책, 하던 판, 설정집에 모은 항목",
+            "게임 기록: 모은 PP, 찍은 특성, 열린 공책, 하던 판, 설정집에 모은 항목, 마지막으로 논 날, 잼민이가 기억하는 지난 판의 일",
             "설정: 소리와 진동을 켰는지, 연습판을 했는지",
           ]}
         />
@@ -69,8 +69,9 @@ export default function PrivacyPage() {
 
       <Section title="5. 보관과 삭제">
         <Body>
-          기록은 앱을 지울 때까지 휴대폰에 남습니다. 게임 설정의 ‘기록 다 지우기’를 누르거나 앱을 지우면 함께 지워지며, 지워진
-          기록은 되살릴 수 없습니다.
+          기록은 앱을 지울 때까지 휴대폰에 남습니다. 게임 설정의 ‘기록 다 지우기’를 누르거나 앱을 지우면 함께 지워지며, 개발자는
+          지워진 기록을 되살려 드릴 수 없습니다. 다만 Google 계정이나 iCloud에 백업해 두었다면, 앱을 다시 설치하거나 휴대폰을
+          복원할 때 백업에 남은 기록이 돌아올 수 있습니다.
         </Body>
       </Section>
 
@@ -122,7 +123,7 @@ export default function PrivacyPage() {
         </Section>
         <Section title="What is stored on your phone">
           <Body>
-            Game progress and settings such as sound and vibration. If you back up your phone to iCloud or a Google account, this data
+            Game progress, the date you last played, and settings such as sound and vibration. If you back up your phone to iCloud or a Google account, this data
             may be part of that backup. Nothing is sent to the developer.
           </Body>
         </Section>
@@ -133,7 +134,9 @@ export default function PrivacyPage() {
         </Section>
         <Section title="Deleting your data">
           <Body>
-            Choose “기록 다 지우기” (erase all progress) in the game settings, or delete the app. Deleted progress cannot be recovered.
+            Choose “기록 다 지우기” (erase all progress) in the game settings, or delete the app. The developer cannot recover deleted
+            progress. If your phone was backed up to a Google account or iCloud, progress in that backup may come back when you reinstall
+            the app or restore your phone.
           </Body>
         </Section>
         <Section title="Children">
