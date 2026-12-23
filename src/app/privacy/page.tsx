@@ -76,11 +76,12 @@ export default function PrivacyPage() {
             "보유·사용한 잎과 힌트 수, 보유·착용한 캐릭터·테두리·테마",
             "친구 초대 코드와 초대 관계(코드를 넣은 경우)",
             "처음 결제한 날짜(결제한 경우에만. 상품·금액·카드 정보는 저장하지 않습니다)",
+            "이름 신고 기록(랭킹에서 다른 이용자의 이름을 신고한 경우에만. 신고한 계정과 신고된 계정의 식별자, 그때 보이던 이름, 신고한 때이며 둘 중 한쪽이 계정을 삭제하면 지워집니다)",
           ]}
         />
         <Body>
-          이 정보는 기록 백업과 기기 이전, 랭킹 표시, 초대 보상, 결제 혜택(광고
-          제거) 유지에만 쓰입니다. 닉네임, 착용한 캐릭터·테두리, 순위에 쓰이는
+          이 정보는 기록 백업과 기기 이전, 랭킹 표시와 부적절한 이름 숨기기, 초대
+          보상, 결제 혜택(광고 제거) 유지에만 쓰입니다. 닉네임, 착용한 캐릭터·테두리, 순위에 쓰이는
           점수와 기록은 다른 이용자에게 보이며, 이메일 주소와 결제 날짜를 비롯한
           그 밖의 정보는 본인만 볼 수 있습니다. 앱 설정 값은 이용자 기기에만
           저장됩니다.
@@ -276,8 +277,10 @@ export default function PrivacyPage() {
           device. If you make a purchase we store only the date of your first
           purchase, so ads stay off after a reinstall. We never see your payment
           details. Your nickname, equipped character and scores are visible to
-          other players on leaderboards. You can delete the account and all of
-          this data in Settings &gt; Account &gt; Delete account.
+          other players on leaderboards. If you report another player&rsquo;s name,
+          we store both account numbers and that name so we can hide it. You can
+          delete the account and all of this data in Settings &gt; Account &gt;
+          Delete account.
         </Body>
         <Body>
           We use Google Firebase (Analytics, Crashlytics, Remote Config) to
