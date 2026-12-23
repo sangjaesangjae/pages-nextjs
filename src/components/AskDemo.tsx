@@ -10,7 +10,7 @@ type Option = (typeof events)[number]["options"][number];
 type Verdict = keyof Option["odds"];
 
 const PLACE = Object.fromEntries(events.map((e) => [e.place, `place-${e.art}` as ArtName]));
-const RISK = ["text-ink-soft", "text-caution", "text-pen"];
+const RISK = ["text-ink-soft", "text-caution", "text-pen", "text-pen"];
 /* 얻은 것은 초록, 잃은 것은 빨강 */
 const TONE = { gain: "text-good", loss: "text-pen" };
 
@@ -54,7 +54,7 @@ function judge(state: State, option: Option): State {
       return { ...next, at: "done", face: "jaem-point", place, line: pick(says.warp).replace("{p}", place), result: "보상 대신 지우개똥만 조금" };
     }
     case "hurt":
-      return { ...next, at: "bad", face: "jaem-point", line: option.bad, tone: "loss", result: `체력 -${3 + option.risk}` };
+      return { ...next, at: "bad", face: "jaem-point", line: option.bad, tone: "loss", result: `체력 -${option.hurt}` };
     case "ruin":
       return { ...next, at: "bad", face: "jaem-point", line: pick(says.ruin), tone: "loss", result: "지우개 힘 강화가 깎임" };
     case "nerf":
