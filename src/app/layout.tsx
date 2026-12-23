@@ -1,31 +1,26 @@
-import type { Metadata } from "next";
-import { Nunito } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { SiteFooter } from "@/components/SiteFooter";
 
-// Display face only — body and code stay on the OS-native stack (see design-system/tokens.css)
-const nunito = Nunito({
-  variable: "--font-nunito",
-  subsets: ["latin"],
-  weight: ["500", "600"],
-});
+/* 게임과 같은 도트 글꼴(Galmuri, OFL 1.1). KS X 1001 글자만 추렸다 */
+const galmuri11 = localFont({ src: "../fonts/Galmuri11-Bold.woff2", weight: "700", variable: "--galmuri-11" });
+const galmuri9 = localFont({ src: "../fonts/Galmuri9.woff2", variable: "--galmuri-9" });
+const galmuri7 = localFont({ src: "../fonts/Galmuri7.woff2", variable: "--galmuri-7" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: `${site.appName} | ${site.name}`,
-    template: `%s | ${site.name}`,
+    template: `%s | ${site.appName}`,
   },
   description: site.description,
   openGraph: {
-    siteName: site.name,
+    siteName: site.appName,
     locale: "ko_KR",
     type: "website",
-    // ⚠️ 새 앱: public/og.png를 앱 브랜드 소셜 카드(1200×630)로 교체한다 —
-    // 브랜드 배경 + 마스코트/히어로 요소 + 한 줄 카피. 선례: meokkum 브랜치
-    // (밤하늘+먹꿈이, browse 헤드리스 렌더로 생성).
-    images: [{ url: "/og.png", width: 1200, height: 630 }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "공책 위로 고개를 내밀고 두 손을 든 잼민이" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -33,14 +28,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#1b3a34",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ko" className={`${nunito.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-canvas text-ink font-sans">
+    <html lang="ko" className={`${galmuri11.variable} ${galmuri9.variable} ${galmuri7.variable}`}>
+      <body className="flex min-h-dvh flex-col font-body">
         {children}
         <SiteFooter />
       </body>

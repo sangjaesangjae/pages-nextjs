@@ -13,19 +13,9 @@ type TextProps<T extends ElementType> = TextOwnProps<T> &
   Omit<ComponentPropsWithoutRef<T>, keyof TextOwnProps<T>>;
 
 const defaultElement: Record<TypographyToken, ElementType> = {
-  "display-xl": "h1",
-  "display-lg": "h2",
-  "heading-lg": "h2",
-  "heading-md": "h3",
-  "heading-sm": "h4",
-  "body-md": "p",
-  "body-strong": "p",
-  "body-sm": "p",
-  "body-sm-strong": "p",
-  "caption-sm": "span",
-  "code-md": "code",
-  "code-sm": "code",
-  "button-md": "span",
+  heading: "h3",
+  body: "p",
+  note: "span",
 };
 
 export function Text<T extends ElementType = "p">({

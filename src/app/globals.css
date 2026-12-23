@@ -1,24 +1,193 @@
 @import "tailwindcss";
 @import "../design-system/tokens.css";
 
-/* 한국어 제목 줄바꿈 — 어절 단위로 끊는다(조사만 다음 줄로 떨어지는 것 방지) */
-h1,
-h2,
-h3 {
-  word-break: keep-all;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-under);
+    -webkit-font-smoothing: none;
+  }
+
+  body {
+    image-rendering: pixelated;
+  }
+
+  /* 어절 단위로 줄을 바꾸고, 마지막 줄에 한 글자만 남지 않게 한다 */
+  h1,
+  h2,
+  h3,
+  p,
+  li,
+  dt,
+  dd,
+  figcaption {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    text-wrap: pretty;
+  }
+
+  section[id] {
+    scroll-margin-top: 1rem;
+  }
+
+  :focus-visible {
+    outline: 4px solid var(--color-chalk);
+    outline-offset: 2px;
+  }
+
+  .sheet :focus-visible {
+    outline-color: var(--color-ink);
+  }
 }
 
-/* 앵커 이동: 부드럽게, 헤더에 가리지 않게 */
-html {
-  scroll-behavior: smooth;
-}
+/* 도트 한 칸 = 2px. 아래 숫자는 모두 짝수다 */
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1144px;
+    margin-inline: auto;
+    padding-inline: 12px;
+  }
 
-section[id] {
-  scroll-margin-top: 4.5rem;
+  .px {
+    flex-shrink: 0;
+    max-width: none;
+    height: auto;
+  }
+
+  .board {
+    background: var(--color-board) url("/images/art/board.png") 0 0 / 512px 256px;
+    color: var(--color-chalk);
+  }
+
+  .wood {
+    background: var(--color-wood) url("/images/art/wood.png") 0 0 / 512px 144px;
+    color: var(--color-ink);
+  }
+
+  /* 칠판 아래 분필 받침 */
+  .tray {
+    height: 18px;
+    background: url("/images/art/tray.png") 0 0 / 32px 18px repeat-x;
+  }
+
+  /* 칠판 위쪽 나무 틀. 위에는 책상 모서리가 보인다 */
+  .rail {
+    height: 22px;
+    background: linear-gradient(
+      var(--color-wood-shade) 6px,
+      var(--color-under) 6px 12px,
+      #b87843 12px 14px,
+      #8a5230 14px 20px,
+      #54301a 20px
+    );
+  }
+
+  /* 껍데기: 게임의 border-image 를 6배로 저장해 두고 3분의 1로 줄여 쓴다 */
+  .sheet {
+    border-style: solid;
+    border-width: 26px 12px 14px 16px;
+    border-image: url("/images/art/sheet.png") 78 36 42 48 fill / 26px 12px 14px 16px repeat stretch;
+    color: var(--color-ink);
+  }
+
+  /* 스프링이 반쪽만 나오지 않게 폭을 스프링 간격(24px)에 맞춘다 */
+  @supports (width: round(down, 100%, 24px)) {
+    .sheet {
+      width: calc(28px + round(down, 100% - 28px, 24px));
+    }
+  }
+
+  /* 줄 공책. 안에 든 글은 줄 간격(32px)을 지킨다 */
+  .lined {
+    background: linear-gradient(var(--color-line) 2px, transparent 2px) 0 28px / 100% 32px;
+  }
+
+  .memo {
+    border-style: solid;
+    border-width: 14px 20px 22px 14px;
+    border-image: url("/images/art/skin-memo.png") 42 60 66 42 fill / 14px 20px 22px 14px stretch;
+    color: #4d3d00;
+  }
+
+  .say {
+    border-style: solid;
+    border-width: 10px 12px 12px;
+    border-image: url("/images/art/skin-say.png") 30 36 36 fill / 10px 12px 12px stretch;
+    color: var(--color-ink);
+  }
+
+  .slip {
+    border-style: solid;
+    border-width: 8px 8px 16px 24px;
+    border-image: url("/images/art/skin-slip.png") 24 24 48 72 fill / 8px 8px 16px 24px repeat stretch;
+    color: var(--color-ink);
+  }
+
+  .slip:nth-child(even) {
+    border-image-source: url("/images/art/skin-slip2.png");
+  }
+
+  .shout {
+    border-style: solid;
+    border-width: 12px 12px 18px;
+    border-image: url("/images/art/skin-shout.png") 36 36 54 fill / 12px 12px 18px repeat stretch;
+    color: #fff;
+  }
+
+  .pencil {
+    height: 58px;
+    border-style: solid;
+    border-width: 0 68px 0 60px;
+    border-image: url("/images/art/skin-pencil.png") 0 204 0 180 fill / 0 68px 0 60px stretch;
+    color: #3a2300;
+  }
+
+  .slip,
+  .shout,
+  .pencil {
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .slip:active,
+  .shout:active,
+  .pencil:active {
+    translate: 0 2px;
+  }
+
+  /* 책상에 놓인 화면 사진 */
+  .print {
+    padding: 6px;
+    background: #fffdf5;
+    border: 2px solid var(--color-ink);
+    box-shadow: 4px 6px 0 var(--color-wood-shade);
+    color: var(--color-ink);
+  }
+
+  .stamp {
+    animation: slam 0.16s steps(1);
+  }
+
+  @keyframes slam {
+    0% {
+      scale: 2.4;
+    }
+    35% {
+      scale: 1.6;
+    }
+    70% {
+      scale: 0.94;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .stamp {
+    animation: none;
   }
 }
