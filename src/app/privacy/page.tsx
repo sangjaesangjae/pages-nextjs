@@ -23,7 +23,7 @@ export default function PrivacyPage() {
       title="개인정보 처리방침"
       note={
         <>
-          시행일: 2026년 12월 23일.{" "}
+          시행일: 2026년 12월 24일.{" "}
           <a href="#english" className="underline underline-offset-4">
             English below
           </a>
@@ -107,7 +107,7 @@ export default function PrivacyPage() {
         <Text as="h2" variant="heading">
           Privacy Policy
         </Text>
-        <Body>Effective date: December 23, 2026.</Body>
+        <Body>Effective date: December 24, 2026.</Body>
 
         <Section title="In one line">
           <Body>
