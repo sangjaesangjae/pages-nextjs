@@ -43,6 +43,12 @@ const faqs = [
   },
 ];
 
+const deletion = [
+  "앱에서: 설정 → 계정 → 계정 삭제. 서버에 저장된 게임 기록·잎·캐릭터·닉네임·랭킹·초대·이름 신고 기록과 연결한 Apple 계정 정보가 바로 지워져요.",
+  "앱을 이미 지웠거나 쓸 수 없다면: 아래 이메일로 랭킹에 보이던 닉네임을 적어 보내 주세요. 확인한 뒤 지워 드려요.",
+  "사용 통계와 오류 기록은 계정과 연결돼 있지 않고, 각각 14개월·90일이 지나면 저절로 지워져요.",
+];
+
 export default function SupportPage() {
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-16">
@@ -83,6 +89,40 @@ export default function SupportPage() {
         >
           {site.supportEmail}
         </a>
+      </section>
+
+      {/* 계정 삭제 — Google Play "데이터 보안" 양식에 적는 웹 주소(/support#delete-account). 앱이 없어도 요청할 수 있어야 한다. */}
+      <section id="delete-account" className="mt-14 scroll-mt-20">
+        <Text as="h2" variant="heading-lg" className="text-ink">
+          계정과 기록 삭제
+        </Text>
+        <ul className="mt-4 flex list-disc flex-col gap-2 pl-5">
+          {deletion.map((item) => (
+            <Text as="li" variant="body-sm" className="text-body" key={item}>
+              {item}
+            </Text>
+          ))}
+        </ul>
+        <a
+          href={`mailto:${site.supportEmail}?subject=${encodeURIComponent(
+            `${site.appName} 계정 삭제 요청 / Account deletion request`,
+          )}`}
+          className="mt-4 inline-block text-ink underline"
+        >
+          이메일로 삭제 요청하기 · Request deletion by email
+        </a>
+        <Text as="h3" variant="heading-md" className="mt-8 text-ink">
+          Delete your Nemo Nemo account
+        </Text>
+        <Text variant="body-sm" className="mt-2 text-body">
+          In the app, open Settings &gt; Account &gt; Delete account. Your game
+          progress, leaves, characters, nickname, rankings, invites and name
+          reports are erased from our server right away, along with any linked
+          Apple Account. If you no longer have the app, email{" "}
+          {site.supportEmail} with your nickname and we will delete it for you.
+          Usage statistics and crash logs are not linked to your account and
+          expire on their own (14 months and 90 days).
+        </Text>
       </section>
 
       <section className="mt-14">
