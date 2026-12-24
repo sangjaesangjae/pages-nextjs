@@ -68,7 +68,7 @@ const faqs = [
   },
   {
     q: "기록은 어디에 저장돼요?",
-    a: "휴대폰 안에만 저장돼요. 앱을 지우면 기록도 같이 지워지고, 개발자가 되살려 드릴 수는 없어요.",
+    a: "휴대폰 안에만 저장돼요. 앱을 지우면 기록도 같이 지워지고, 개발자가 되살려 드릴 수는 없어요. Google 계정이나 iCloud에 백업해 두었다면 돌아올 수도 있어요.",
   },
 ];
 
@@ -186,7 +186,7 @@ export default function Home() {
         <section className="wrap pb-20 pt-12">
           <Title tone="chalk">잼민이 기분</Title>
           <Text variant="body" className="mt-3 max-w-160">
-            판마다 기분이 달라져요. 신나면 부탁을 거의 다 들어주고, 삐지면 꽝이 늘어요. 얼굴부터 보고 부탁해요.
+            판마다 기분이 달라져요. 신나면 부탁을 제일 잘 들어주고, 삐지면 꽝이 늘어요. 얼굴부터 보고 부탁해요.
           </Text>
           <ul className="mt-8 grid gap-x-8 gap-y-4 lg:grid-cols-5">
             {[...moods].reverse().map((mood, index) => (
